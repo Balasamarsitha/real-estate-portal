@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:h="http://xmlns.jcp.org/jsf/html"
+  xmlns:f="http://xmlns.jcp.org/jsf/core"
+>
+  <h:head>
+    <title>Real Estate Portal - Home</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+      }
+      nav a {
+        margin: 0 10px;
+        text-decoration: none;
+        font-weight: bold;
+      }
+    </style>
+  </h:head>
+  <h:body>
+    <h1>Welcome to Real Estate Portal</h1>
+    <nav>
+      <h:commandLink value="Home" action="#{realEstateBean.changeTab('home')}" />
+      <h:commandLink value="Add Listing" action="#{realEstateBean.changeTab('addListing')}" />
+      <h:commandLink value="View Listings" action="#{realEstateBean.changeTab('viewListings')}" />
+      <h:commandLink value="Contact Seller" action="#{realEstateBean.changeTab('contactSeller')}" />
+    </nav>
+
+    <h:panelGroup rendered="#{realEstateBean.activeTab eq 'home'}">
+      <h2>Featured Properties</h2>
+      <h:dataTable value="#{realEstateBean.properties}" var="p" border="1" style="margin-top: 10px">
+        <h:column><f:facet name="header">Title</f:facet>#{p.title}</h:column>
+        <h:column><f:facet name="header">Category</f:facet>#{p.category}</h:column>
+        <h:column
+          ><f:facet name="header">Price</f:facet>
+          <h:outputText value="#{p.price}" converter="currencyConverter" />
+        </h:column>
+        <h:column><f:facet name="header">Agent</f:facet>#{p.agent.name}</h:column>
+      </h:dataTable>
+    </h:panelGroup>
+  </h:body>
+</html>

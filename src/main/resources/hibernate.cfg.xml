@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC "-//Hibernate/Hibernate Configuration DTD 3.0//EN" "http://hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- Database connection settings -->
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/realestate_db</property>
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">Root@123</property>
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+
+
+        <!-- SQL dialect -->
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+
+        <!-- Show SQL in console -->
+        <property name="hibernate.show_sql">true</property>
+
+        <!-- Format SQL -->
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- Automatically update schema -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Caching (optional) -->
+        <property name="hibernate.cache.use_second_level_cache">false</property>
+        <property name="hibernate.cache.use_query_cache">false</property>
+
+        <!-- Annotated entity classes -->
+        <mapping class="com.example.model.Property" />
+        <mapping class="com.example.model.Agent" />
+        <mapping class="com.example.model.Customer" />
+
+    </session-factory>
+</hibernate-configuration>

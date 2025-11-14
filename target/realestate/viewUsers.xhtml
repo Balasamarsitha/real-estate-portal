@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:h="http://xmlns.jcp.org/jsf/html"
+  xmlns:f="http://xmlns.jcp.org/jsf/core"
+>
+  <h:head>
+    <title>View Users</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      }
+      h1 {
+        color: #667eea;
+        margin-bottom: 30px;
+        text-align: center;
+      }
+      .table-container {
+        overflow-x: auto;
+        margin-top: 20px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #e0e0e0;
+      }
+      th {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        font-weight: 600;
+      }
+      tr:hover {
+        background: #f8f9fa;
+      }
+      .btn-delete {
+        background: #dc3545;
+        color: white;
+        padding: 8px 16px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      .btn-home {
+        background: #28a745;
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-bottom: 20px;
+      }
+    </style>
+  </h:head>
+  <h:body>
+    <div class="container">
+      <h1>👥 Registered Users</h1>
+
+      <h:form>
+        <h:commandButton
+          value="Back to Home"
+          action="index"
+          styleClass="btn-home"
+          immediate="true"
+        />
+      </h:form>
+
+      <h:messages />
+
+      <div class="table-container">
+        <h:dataTable
+          value="#{userBean.userList}"
+          var="user"
+          styleClass="table"
+          rendered="#{not empty userBean.userList}"
+        >
+          <h:column>
+            <f:facet name="header">ID</f:facet>
+            #{user.id}
+          </h:column>
+
+          <h:column>
+            <f:facet name="header">Name</f:facet>
+            #{user.name}
+          </h:column>
+
+          <h:column>
+            <f:facet name="header">Email</f:facet>
+            #{user.email}
+          </h:column>
+
+          <h:column>
+            <f:facet name="header">Phone</f:facet>
+            #{user.phone}
+          </h:column>
+
+          <h:column>
+            <f:facet name="header">Type</f:facet>
+            #{user.userType}
+          </h:column>
+
+          <h:column>
+            <f:facet name="header">Registered</f:facet>
+            <h:outputText value="#{user.registeredDate}">
+              <f:converter converterId="customDateConverter" />
+            </h:outputText>
+          </h:column>
+
+          <h:column>
+            <f:facet name="header">Actions</f:facet>
+            <h:form>
+              <h:commandButton
+                value="Delete"
+                styleClass="btn-delete"
+                action="#{userBean.deleteUser(user.id)}"
+                onclick="return confirm('Delete this user?');"
+              >
+                <f:ajax execute="@form" render="@form" />
+              </h:commandButton>
+            </h:form>
+          </h:column>
+        </h:dataTable>
+      </div>
+    </div>
+  </h:body>
+</html>

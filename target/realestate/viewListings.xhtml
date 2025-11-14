@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:h="http://xmlns.jcp.org/jsf/html"
+  xmlns:f="http://xmlns.jcp.org/jsf/core"
+>
+  <h:head>
+    <title>View Property Listings</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 10px;
+      }
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 8px;
+        text-align: left;
+      }
+      th {
+        background-color: #f4f4f4;
+        cursor: pointer;
+      }
+    </style>
+  </h:head>
+  <h:body>
+    <h1>All Property Listings</h1>
+    <nav>
+      <h:commandLink value="Home" action="#{realEstateBean.changeTab('home')}" />
+      <h:commandLink value="Add Listing" action="#{realEstateBean.changeTab('addListing')}" />
+      <h:commandLink value="Contact Seller" action="#{realEstateBean.changeTab('contactSeller')}" />
+    </nav>
+
+    <h:form rendered="#{realEstateBean.activeTab eq 'viewListings'}">
+      <h:outputLabel value="Filter by Category:" for="categoryFilter" />
+      <h:selectOneMenu id="categoryFilter" value="#{realEstateBean.filterCategory}">
+        <f:selectItem itemLabel="All" itemValue="" />
+        <f:selectItems
+          value="#{categoryConverter.categories}"
+          var="c"
+          itemLabel="#{c}"
+          itemValue="#{c}"
+        />
+        <f:ajax render="propertyTable" />
+      </h:selectOneMenu>
+
+      <h:dataTable id="propertyTable" value="#{realEstateBean.properties}" var="p" border="1">
+        <h:column><f:facet name="header">Title</f:facet>#{p.title}</h:column>
+        <h:column><f:facet name="header">Category</f:facet>#{p.category}</h:column>
+        <h:column
+          ><f:facet name="header">Price</f:facet>
+          <h:outputText value="#{p.price}" converter="currencyConverter" />
+        </h:column>
+        <h:column><f:facet name="header">Agent</f:facet>#{p.agent.name}</h:column>
+      </h:dataTable>
+    </h:form>
+  </h:body>
+</html>

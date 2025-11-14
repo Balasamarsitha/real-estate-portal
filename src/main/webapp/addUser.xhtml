@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:h="http://xmlns.jcp.org/jsf/html"
+  xmlns:f="http://xmlns.jcp.org/jsf/core"
+>
+  <h:head>
+    <title>Add User</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+  </h:head>
+  <h:body>
+    <div class="container">
+      <h1>Add New User</h1>
+      <h:messages styleClass="messages info" infoClass="info" errorClass="error" />
+      <h:form>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="username">Username *</label>
+            <h:inputText
+              id="username"
+              value="#{userBean.user.username}"
+              required="true"
+              requiredMessage="Username is required"
+            />
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <h:inputText
+              id="email"
+              value="#{userBean.user.email}"
+              required="true"
+              requiredMessage="Email is required"
+            />
+          </div>
+          <div class="form-group">
+            <label for="password">Password *</label>
+            <h:inputSecret
+              id="password"
+              value="#{userBean.user.password}"
+              required="true"
+              requiredMessage="Password is required"
+            />
+          </div>
+          <div class="form-group">
+            <label for="userType">User Type *</label>
+            <h:selectOneMenu id="userType" value="#{userBean.user.userType}" required="true">
+              <f:selectItem itemLabel="Select Type" itemValue="" />
+              <f:selectItem itemLabel="Buyer" itemValue="BUYER" />
+              <f:selectItem itemLabel="Seller" itemValue="SELLER" />
+              <f:selectItem itemLabel="Agent" itemValue="AGENT" />
+            </h:selectOneMenu>
+          </div>
+        </div>
+        <div class="button-group">
+          <h:commandButton
+            value="Save User"
+            action="#{userBean.saveUser}"
+            styleClass="btn-primary"
+          />
+          <h:commandButton
+            value="Cancel"
+            action="index"
+            immediate="true"
+            styleClass="btn-secondary"
+          />
+        </div>
+      </h:form>
+    </div>
+  </h:body>
+</html>

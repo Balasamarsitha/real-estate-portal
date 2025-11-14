@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://xmlns.jcp.org/jsf/html">
+  <h:head>
+    <title>Login - Real Estate Portal</title>
+    <h:outputStylesheet library="css" name="style.css" />
+  </h:head>
+  <h:body>
+    <div class="container">
+      <h2>Login</h2>
+      <h:form>
+        <h:inputText
+          value="#{userBean.user.username}"
+          placeholder="Username"
+          required="true"
+          styleClass="input"
+        />
+        <h:inputSecret
+          value="#{userBean.user.password}"
+          placeholder="Password"
+          required="true"
+          styleClass="input"
+        />
+        <h:commandButton value="Login" action="#{userBean.login}" styleClass="btn" />
+      </h:form>
+      <h:messages styleClass="message" />
+      <h:link outcome="register.xhtml" value="New user? Register here" styleClass="link" />
+    </div>
+  </h:body>
+</html>

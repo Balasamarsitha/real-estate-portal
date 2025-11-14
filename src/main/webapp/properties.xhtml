@@ -1,0 +1,21 @@
+<h:panelGroup layout="block">
+  <h3>Available Properties</h3>
+  <h:dataTable value="#{propertyBean.properties}" var="p">
+    <h:column>
+      <f:facet name="header">Name</f:facet>
+      #{p.name}
+    </h:column>
+    <h:column>
+      <f:facet name="header">Location</f:facet>
+      #{p.location}
+    </h:column>
+    <h:column>
+      <f:facet name="header">Price</f:facet>
+      #{p.price}
+    </h:column>
+    <h:column>
+      <f:facet name="header">Description</f:facet>
+      #{p.description}
+    </h:column>
+  </h:dataTable>
+</h:panelGroup>

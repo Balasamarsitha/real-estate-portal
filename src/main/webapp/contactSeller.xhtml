@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:h="http://xmlns.jcp.org/jsf/html"
+  xmlns:f="http://xmlns.jcp.org/jsf/core"
+>
+  <h:head>
+    <title>Contact Seller</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+      }
+      form {
+        margin-top: 20px;
+      }
+      label {
+        display: block;
+        margin-top: 10px;
+      }
+      input,
+      textarea {
+        width: 300px;
+        padding: 5px;
+      }
+      button {
+        margin-top: 15px;
+        padding: 5px 10px;
+      }
+    </style>
+  </h:head>
+  <h:body>
+    <h1>Contact Seller</h1>
+    <nav>
+      <h:commandLink value="Home" action="#{realEstateBean.changeTab('home')}" />
+      <h:commandLink value="Add Listing" action="#{realEstateBean.changeTab('addListing')}" />
+      <h:commandLink value="View Listings" action="#{realEstateBean.changeTab('viewListings')}" />
+    </nav>
+
+    <h:form rendered="#{realEstateBean.activeTab eq 'contactSeller'}">
+      <h:outputLabel value="Your Name:" for="name" />
+      <h:inputText id="name" value="#{realEstateBean.property.agent.name}" required="true" />
+
+      <h:outputLabel value="Your Email:" for="email" />
+      <h:inputText id="email" value="#{realEstateBean.property.agent.email}" required="true" />
+
+      <h:outputLabel value="Message:" for="message" />
+      <h:inputTextarea id="message" value="#{realEstateBean.property.title}" rows="5" />
+
+      <h:commandButton value="Send Inquiry" action="#{realEstateBean.addProperty}" />
+    </h:form>
+  </h:body>
+</html>

@@ -1,0 +1,26 @@
+<ui:composition
+  template="templates/template.xhtml"
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:h="http://xmlns.jcp.org/jsf/html"
+  xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+>
+  <ui:define name="title">View Listings - Real Estate Portal</ui:define>
+
+  <ui:define name="content">
+    <h2>Available Properties</h2>
+    <h:dataTable value="#{propertyBean.allProperties}" var="p">
+      <h:column>
+        <f:facet name="header">Name</f:facet>
+        #{p.name}
+      </h:column>
+      <h:column>
+        <f:facet name="header">Location</f:facet>
+        #{p.location}
+      </h:column>
+      <h:column>
+        <f:facet name="header">Price</f:facet>
+        #{p.price}
+      </h:column>
+    </h:dataTable>
+  </ui:define>
+</ui:composition>
